@@ -23,7 +23,6 @@ export const formatNumber = (value, { compact = false } = {}) =>
 export const formatPercent = (ratio, digits = 1) =>
   new Intl.NumberFormat(LOCALE, { style: 'percent', maximumFractionDigits: digits }).format(ratio ?? 0);
 
-
 /** "Ayo Oluwatobi" -> "AO" (for avatars) */
 export const getInitials = (name = '') =>
   name
@@ -32,3 +31,32 @@ export const getInitials = (name = '') =>
     .slice(0, 2)
     .map((part) => part[0].toUpperCase())
     .join('');
+
+/** How many decimal places a currency uses (NGN/USD: 2, JPY: 0). Unknown codes default to 2. */
+const currencyDigits = (currency) => {
+  try {
+    return new Intl.NumberFormat(LOCALE, { style: 'currency', currency }).resolvedOptions().maximumFractionDigits;
+  } catch {
+    return 2;
+  }
+};
+
+/**
+ * Money stored in minor units (kobo, cents) -> "₦125,000.00".
+ * 12500000 with NGN -> ₦125,000.00. Unknown currency codes show as "125,000.00 XYZ".
+ */
+export const formatMinorAmount = (amountMinor, currency = CURRENCY) => {
+  const amount = Number(amountMinor ?? 0) / 10 ** currencyDigits(currency);
+  try {
+    return formatMoney(amount, { currency });
+  } catch {
+    return `${new Intl.NumberFormat(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)} ${currency}`;
+  }
+};
+
+/** "wallet_funding" -> "Wallet funding" */
+export const humanize = (value) => {
+  if (!value) return '';
+  const text = String(value).replace(/[_.-]+/g, ' ').trim();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
