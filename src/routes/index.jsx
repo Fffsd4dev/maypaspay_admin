@@ -8,6 +8,7 @@
 import { lazy } from 'react';
 import { Navigate } from 'react-router-dom';
 import { FIAT_LEDGER_PERMISSION } from '@/app/(admin)/ledger/fiat/ledgerConfig';
+import { CRYPTO_LEDGER_PERMISSION } from '@/app/(admin)/ledger/crypto/ledgerConfig';
 
 // auth
 const Login = lazy(() => import('@/app/(other)/auth/login/page'));
@@ -32,6 +33,9 @@ const AuditLog = lazy(() => import('@/app/(admin)/audit-log/page'));
 const FiatTimeline = lazy(() => import('@/app/(admin)/ledger/fiat/page'));
 const FiatAccounts = lazy(() => import('@/app/(admin)/ledger/fiat/accounts/page'));
 const FiatUserLedger = lazy(() => import('@/app/(admin)/ledger/fiat/users/page'));
+const CryptoTimeline = lazy(() => import('@/app/(admin)/ledger/crypto/page'));
+const CryptoAccounts = lazy(() => import('@/app/(admin)/ledger/crypto/accounts/page'));
+const CryptoUserLedger = lazy(() => import('@/app/(admin)/ledger/crypto/users/page'));
 
 export const appRoutes = [
   { path: '/', name: 'Home', element: <Navigate to="/dashboard" replace /> },
@@ -50,6 +54,9 @@ export const appRoutes = [
   { path: '/ledger/fiat', name: 'Fiat Ledger', element: <FiatTimeline />, permission: FIAT_LEDGER_PERMISSION },
   { path: '/ledger/fiat/accounts', name: 'Fiat Ledger Accounts', element: <FiatAccounts />, permission: FIAT_LEDGER_PERMISSION },
   { path: '/ledger/fiat/users/:userId', name: 'User Ledger', element: <FiatUserLedger />, permission: FIAT_LEDGER_PERMISSION },
+    { path: '/ledger/crypto', name: 'Crypto Ledger', element: <CryptoTimeline />, permission: CRYPTO_LEDGER_PERMISSION },
+  { path: '/ledger/crypto/accounts', name: 'Crypto Ledger Accounts', element: <CryptoAccounts />, permission: CRYPTO_LEDGER_PERMISSION },
+  { path: '/ledger/crypto/users/:userId', name: 'User Crypto Ledger', element: <CryptoUserLedger />, permission: CRYPTO_LEDGER_PERMISSION },
 ];
 
 export const guestRoutes = [{ path: '/auth/login', name: 'Login', element: <Login /> }];
