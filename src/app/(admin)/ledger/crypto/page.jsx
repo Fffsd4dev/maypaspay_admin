@@ -10,6 +10,7 @@ import TablePagination from '@/components/TablePagination';
 import useApiRequest from '@/hooks/useApiRequest';
 import useDebounce from '@/hooks/useDebounce';
 import useUrlFilters from '@/hooks/useUrlFilters';
+import { resolveDateRange } from '@/utils/datePeriods';
 import { fromLaravelPage } from '@/utils/pagination';
 import { toApiEndOfDay, toApiStartOfDay } from '../fiat/ledgerFormat';
 import JournalDetails from './components/JournalDetails';
@@ -18,8 +19,9 @@ import PostingsTable from './components/PostingsTable';
 import TimelineFilters from './components/TimelineFilters';
 import { PER_PAGE } from './ledgerConfig';
 
-// Keys match the API's query parameters (from/to are converted to timestamps before sending).
+// Keys match the API's query parameters, except `period`, which is turned into from/to before sending.
 const EMPTY_FILTERS = {
+  period: '',
   from: '',
   to: '',
   reference: '',
@@ -40,10 +42,11 @@ const CryptoTimelinePage = () => {
 
   // Wait until the admin stops typing before loading.
   const debounced = useDebounce(filters);
-  const rangeInvalid = Boolean(filters.from && filters.to && filters.from > filters.to);
+  const { period, ...apiFilters } = debounced; // eslint-disable-line no-unused-vars
+  const range = resolveDateRange(debounced); // the period's dates, or the custom ones
+  const rangeInvalid = Boolean(range.from && range.to && range.from > range.to);
 
-  const params = { ...debounced, from: toApiStartOfDay(debounced.from), to: toApiEndOfDay(debounced.to), page, per_page: PER_PAGE };
-  Object.keys(params).forEach((key) => params[key] === '' && delete params[key]); // send only what's set
+  const params = { ...apiFilters, from: toApiStartOfDay(range.from), to: toApiEndOfDay(range.to), page, per_page: PER_PAGE };
 
   const { data, loading, error } = useApiRequest(() => getCryptoTimeline(params), JSON.stringify(params), {
     enabled: !rangeInvalid,

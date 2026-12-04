@@ -3,11 +3,12 @@
  */
 import { useState } from 'react';
 import { Col, Collapse, Row } from 'react-bootstrap';
+import PeriodFilter from '@/components/form/PeriodFilter';
 import IconifyIcon from '@/components/wrappers/IconifyIcon';
 import FilterField from '../../fiat/components/FilterField';
 import { ASSET_SUGGESTIONS, DIRECTION_OPTIONS, JOURNAL_TYPE_SUGGESTIONS, NETWORK_SUGGESTIONS, PROVIDER_SUGGESTIONS } from '../ledgerConfig';
 
-const MORE_FILTER_KEYS = ['user_id', 'ledger_account_id', 'network', 'provider_name', 'tx_hash', 'order'];
+const MORE_FILTER_KEYS = ['journal_type', 'user_id', 'ledger_account_id', 'network', 'provider_name', 'tx_hash', 'order'];
 
 const ORDER_OPTIONS = [{ value: 'asc', label: 'Oldest first' }];
 
@@ -21,12 +22,7 @@ const TimelineFilters = ({ filters, onChange, onReset }) => {
   return (
     <div className="mb-3">
       <Row className="g-2 align-items-end">
-        <Col sm={6} lg={2}>
-          <FilterField label="From" type="date" max={filters.to || undefined} {...field('from')} />
-        </Col>
-        <Col sm={6} lg={2}>
-          <FilterField label="To" type="date" min={filters.from || undefined} {...field('to')} />
-        </Col>
+        <PeriodFilter idPrefix="crypto-timeline" filters={filters} onChange={onChange} />
         <Col sm={6} lg={2}>
           <FilterField label="Reference" placeholder="CRY-20261130-0001" className="font-monospace" {...field('reference')} />
         </Col>
@@ -35,9 +31,6 @@ const TimelineFilters = ({ filters, onChange, onReset }) => {
         </Col>
         <Col sm={6} lg={1}>
           <FilterField label="Direction" options={DIRECTION_OPTIONS} {...field('direction')} />
-        </Col>
-        <Col sm={6} lg={2}>
-          <FilterField label="Journal type" placeholder="Any" suggestions={JOURNAL_TYPE_SUGGESTIONS} {...field('journal_type')} />
         </Col>
         <Col sm={6} lg={1}>
           <button
@@ -56,6 +49,9 @@ const TimelineFilters = ({ filters, onChange, onReset }) => {
       <Collapse in={showMore}>
         <div id="crypto-timeline-more-filters">
           <Row className="g-2 pt-2">
+            <Col sm={6} lg={2}>
+              <FilterField label="Journal type" placeholder="Any" suggestions={JOURNAL_TYPE_SUGGESTIONS} {...field('journal_type')} />
+            </Col>
             <Col sm={6} lg={2}>
               <FilterField label="User ID" type="number" min="1" {...field('user_id')} />
             </Col>
