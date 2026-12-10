@@ -9,6 +9,7 @@ import { lazy } from 'react';
 import { Navigate } from 'react-router-dom';
 import { FIAT_LEDGER_PERMISSION } from '@/app/(admin)/ledger/fiat/ledgerConfig';
 import { CRYPTO_LEDGER_PERMISSION } from '@/app/(admin)/ledger/crypto/ledgerConfig';
+import { USERS_PERMISSION } from '@/app/(admin)/users/userRules';
 
 // auth
 const Login = lazy(() => import('@/app/(other)/auth/login/page'));
@@ -30,6 +31,7 @@ const AdminDetails = lazy(() => import('@/app/(admin)/settings/admins/details/pa
 const Roles = lazy(() => import('@/app/(admin)/settings/roles/page'));
 const RoleEditor = lazy(() => import('@/app/(admin)/settings/roles/editor/page'));
 const AuditLog = lazy(() => import('@/app/(admin)/audit-log/page'));
+const Users = lazy(() => import('@/app/(admin)/users/page'));
 const FiatTimeline = lazy(() => import('@/app/(admin)/ledger/fiat/page'));
 const FiatAccounts = lazy(() => import('@/app/(admin)/ledger/fiat/accounts/page'));
 const FiatUserLedger = lazy(() => import('@/app/(admin)/ledger/fiat/users/page'));
@@ -50,6 +52,8 @@ export const appRoutes = [
   { path: '/settings/roles/new', name: 'New Role', element: <RoleEditor />, permission: 'settings.roles' },
   { path: '/settings/roles/:id', name: 'Edit Role', element: <RoleEditor key="edit" />, permission: 'settings.roles' },
   { path: '/audit-log', name: 'Audit Log', element: <AuditLog />, permission: 'audit.view' },
+    // customers
+  { path: '/users', name: 'Users', element: <Users />, permission: USERS_PERMISSION },
     // ledger
   { path: '/ledger/fiat', name: 'Fiat Ledger', element: <FiatTimeline />, permission: FIAT_LEDGER_PERMISSION },
   { path: '/ledger/fiat/accounts', name: 'Fiat Ledger Accounts', element: <FiatAccounts />, permission: FIAT_LEDGER_PERMISSION },
